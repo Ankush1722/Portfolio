@@ -73,8 +73,8 @@ export const getScenePalette = (theme: Theme): ScenePalette =>
  * translatable and readable by assistive tech.
  */
 export const STACK_LAYERS = [
-  { id: "interface", label: "Interface", note: "React · Next.js" },
-  { id: "logic", label: "Logic", note: "TypeScript · Server Actions" },
-  { id: "data", label: "Data", note: "APIs · Caching" },
-  { id: "platform", label: "Platform", note: "Security · Performance" },
+  { id: "infrastructure", label: "Infrastructure", note: "AWS · GCP · Terraform" },
+  { id: "containers", label: "Containers", note: "Docker · Kubernetes · Helm" },
+  { id: "delivery", label: "CI/CD", note: "GitHub Actions · Jenkins · ArgoCD" },
+  { id: "observability", label: "Observability", note: "Prometheus · Grafana · CloudWatch" },
 ] as const;

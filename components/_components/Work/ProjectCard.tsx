@@ -1,41 +1,49 @@
-import Image from "next/image";
 import Link from "next/link";
 import LockChip from "./LockChip";
 import type { Project } from "./projects.data";
 
 type ProjectCardProps = {
   project: Project;
-  /** The first card on a page carries the LCP image, so it is not lazy. */
   priority?: boolean;
 };
 
-/**
- * Deliberately compact. The section is sized to hold five or six of these at
- * once, so the card gives the screenshot the space and keeps the copy to what
- * is needed to decide whether to open the case study.
- */
-const ProjectCard = ({ project, priority = false }: ProjectCardProps) => (
+const ProjectCard = ({ project }: ProjectCardProps) => (
   <Link
     href={`/projects/${project.slug}`}
     className="glass group flex h-full flex-col overflow-hidden rounded-xl transition-transform duration-500 ease-out-depth hover:-translate-y-1">
-    <div className="relative aspect-video overflow-hidden">
-      <Image
-        src={project.cover.src}
-        alt={project.cover.alt}
-        fill
-        priority={priority}
-        sizes="(min-width: 1280px) 31vw, (min-width: 640px) 46vw, 100vw"
-        className="object-cover object-top-left transition-transform duration-700 ease-out-depth group-hover:scale-[1.03]"
-      />
-
-      {/* Held to the bottom third — a scrim across the whole shot reads as a
-          rendering fault rather than as lighting. */}
-      <span
+    <div className="relative flex aspect-video flex-col justify-between overflow-hidden border-b border-line bg-surface/70 p-5 sm:p-6">
+      <div
         aria-hidden
-        className="absolute inset-0 bg-linear-to-t from-surface/85 via-surface/0 via-30% to-transparent"
+        className="pointer-events-none absolute inset-0 opacity-30"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, var(--color-line) 1px, transparent 1px), linear-gradient(to bottom, var(--color-line) 1px, transparent 1px)",
+          backgroundSize: "28px 28px",
+        }}
       />
 
-      <LockChip className="absolute bottom-3 left-4 bg-surface/70" />
+      <div className="relative flex items-center gap-2">
+        <span className="size-2 rounded-full bg-accent" />
+        <span className="font-mono text-[10px] tracking-[0.18em] text-content-subtle uppercase">
+          Engineering case study
+        </span>
+      </div>
+
+      <div className="relative">
+        <p className="font-mono text-xs text-accent">
+          ~/engineering/{project.slug}
+        </p>
+        <h3 className="mt-2 max-w-lg text-2xl font-semibold tracking-tight text-content sm:text-3xl">
+          {project.name}
+        </h3>
+      </div>
+
+      <div className="relative flex items-center justify-between">
+        <span className="font-mono text-[10px] text-content-subtle">
+          {project.stack.slice(0, 3).join(" · ")}
+        </span>
+        <LockChip label="Case Study" className="bg-surface/70" />
+      </div>
     </div>
 
     <div className="flex flex-1 flex-col p-5">
@@ -43,11 +51,7 @@ const ProjectCard = ({ project, priority = false }: ProjectCardProps) => (
         {project.status}
       </span>
 
-      <h3 className="mt-2.5 text-lg font-semibold tracking-tight text-content transition-colors duration-300 group-hover:text-accent">
-        {project.name}
-      </h3>
-
-      <p className="mt-2 line-clamp-2 text-sm leading-6 text-content-muted">
+      <p className="mt-2.5 text-sm leading-6 text-content-muted">
         {project.tagline}
       </p>
 

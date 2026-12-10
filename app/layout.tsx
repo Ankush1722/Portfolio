@@ -27,9 +27,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Satyam",
+  title: "Ankushdeep Singh | DevOps Engineer",
   description:
-    "Satyam is a fullstack engineer with a passion for building performant, accessible, and delightful web experiences.",
+    "Ankushdeep Singh is a DevOps Engineer specializing in cloud infrastructure, Kubernetes, CI/CD automation, infrastructure as code, and observability.",
 };
 
 export default function RootLayout({
@@ -42,7 +42,8 @@ export default function RootLayout({
       lang="en"
       data-theme={DEFAULT_THEME}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} h-full antialiased`}>
+      className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} h-full antialiased`}
+    >
       <head>
         {/* Resolves the stored/system theme before the first paint — see
             components/utils/theme.ts */}

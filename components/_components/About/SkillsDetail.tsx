@@ -1,8 +1,6 @@
 "use client";
 
-import Image from "next/image";
 import { motion, type Variants } from "framer-motion";
-import devImage from "@/public/image.png";
 import SkillGroup from "./SkillGroup";
 import {
   CORE_AREA_COUNT,
@@ -19,10 +17,12 @@ const BackControl = ({ onBack }: { onBack: () => void }) => (
   <button
     type="button"
     onClick={onBack}
-    className="group inline-flex cursor-pointer items-center gap-3 font-mono text-[11px] tracking-[0.22em] text-content-muted uppercase transition-colors duration-300 hover:text-content">
+    className="group inline-flex cursor-pointer items-center gap-3 font-mono text-[11px] tracking-[0.22em] text-content-muted uppercase transition-colors duration-300 hover:text-content"
+  >
     <span
       aria-hidden
-      className="transition-transform duration-500 group-hover:-translate-x-1 motion-reduce:transform-none">
+      className="transition-transform duration-500 group-hover:-translate-x-1 motion-reduce:transform-none"
+    >
       &#8592;
     </span>
     Back to profile
@@ -53,23 +53,21 @@ const SkillsDetail = ({ onBack, reduceMotion }: SkillsDetailProps) => {
       variants={container}
       initial="hidden"
       animate="show"
-      exit="exit">
-      {/* Header: keeps the profile present so the story stays connected */}
+      exit="exit"
+    >
+      {/* Profile header */}
       <div className="flex flex-wrap items-center justify-between gap-6 border-b border-line pb-8">
         <div className="flex items-center gap-4">
-          <span className="relative block size-11 shrink-0 overflow-hidden rounded-sm border border-line-strong shadow-elev-1">
-            <Image
-              src={devImage}
-              alt=""
-              aria-hidden
-              placeholder="blur"
-              sizes="44px"
-              className="h-full w-full object-cover object-top"
-            />
+          <span
+            aria-hidden
+            className="flex size-11 shrink-0 items-center justify-center rounded-sm border border-line-strong bg-surface-raised font-mono text-lg text-accent shadow-elev-1"
+          >
+            {"</>"}
           </span>
+
           <div>
             <p className="font-mono text-[11px] tracking-[0.22em] text-content-subtle uppercase">
-              Satyam
+              Ankushdeep Singh
             </p>
             <p className="mt-1 font-mono text-sm tracking-[0.14em] text-content uppercase 2xl:text-base">
               Skills / Capabilities
@@ -80,7 +78,7 @@ const SkillsDetail = ({ onBack, reduceMotion }: SkillsDetailProps) => {
         <BackControl onBack={onBack} />
       </div>
 
-      {/* The capabilities map */}
+      {/* Capabilities map */}
       <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-12 2xl:gap-6">
         {SKILL_GROUPS.map((group, index) => (
           <SkillGroup

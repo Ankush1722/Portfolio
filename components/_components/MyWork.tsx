@@ -53,9 +53,9 @@ const MyWork = () => {
             <span aria-hidden className="mt-4 block h-1 w-10 bg-accent" />
 
             <Typography variant="body" className="mt-8 text-content-muted">
-              Products in use, not prototypes. Each one is documented here with
-              the screens and the mechanics — the deployment itself stays behind
-              a request.
+              Real-world engineering work across cloud infrastructure, CI/CD
+              automation, container orchestration, and observability. Explore
+              the architecture, tools, challenges, and solutions behind each project.
             </Typography>
           </div>
 
