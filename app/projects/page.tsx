@@ -6,9 +6,9 @@ import LockChip from "@/components/_components/Work/LockChip";
 import { PROJECTS } from "@/components/_components/Work/projects.data";
 
 export const metadata: Metadata = {
-  title: "Projects — Satyam",
+  title: "Engineering Work — Ankushdeep Singh",
   description:
-    "Deployed products, documented screen by screen. Each one is access-locked; the case study carries the mechanics and the screens.",
+    "DevOps engineering case studies covering cloud infrastructure, Kubernetes, CI/CD automation, networking, observability, and security.",
 };
 
 const ProjectsPage = () => (
@@ -19,10 +19,10 @@ const ProjectsPage = () => (
 
     <div className="mx-auto w-full max-w-[1800px] px-6 pt-10 pb-24 sm:px-8 md:px-16 md:pt-16 md:pb-32 2xl:px-26">
       <PageHeading
-        overline="Projects"
-        title="Built, shipped, locked"
-        lede="These are products in use rather than portfolio pieces, so the deployments stay behind a request. What is open is the whole case study: every screen, how it works, and how access is handled."
-        aside={<LockChip label={`${PROJECTS.length} under request`} />}
+        overline="Engineering Work"
+        title="Engineering in practice"
+        lede="Real-world DevOps engineering initiatives across cloud infrastructure, Kubernetes, CI/CD automation, networking, observability, and security. Explore the architecture, implementation decisions, tools, and outcomes behind each case study."
+        aside={<LockChip label={`${PROJECTS.length} case studies`} />}
       />
 
       <ul className="mt-16 grid gap-5 sm:grid-cols-2 md:mt-20 xl:grid-cols-3">

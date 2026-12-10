@@ -1,34 +1,36 @@
 "use client";
 
-import { useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import clsx from "clsx";
 import Typography from "@/components/utils/Typography";
 
-/**
- * The contact section on the home page.
- *
- * There is no API route behind this: the form posts straight to a Google Apps
- * Script web app (see scripts/contact.gs), which appends a row to a Sheet and
- * mails it on. That keeps the whole thing inside the static Vercel deploy —
- * nothing to host, no secrets in the bundle beyond a URL that is meant to be
- * public.
- *
- * The request deliberately goes out as `text/plain`. Sending JSON would make
- * the browser fire a CORS preflight, and Apps Script web apps do not answer
- * OPTIONS — the body is still JSON, only the header is relaxed.
- */
-
-const ENDPOINT = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
-
-type Status = "idle" | "sending" | "sent" | "error";
-
-const FIELD_CLASS =
-  "w-full rounded-[5px] border border-line bg-surface-raised px-4 py-2.5 text-base text-content shadow-edge transition-colors duration-200 placeholder:text-content-subtle hover:border-line-strong";
+const CONTACT_LINKS = [
+  {
+    label: "Email",
+    value: "ankushdeep.singh04@gmail.com",
+    href: "mailto:ankushdeep.singh04@gmail.com",
+    description: "For opportunities and professional enquiries",
+  },
+  {
+    label: "Phone",
+    value: "+91 7889217722",
+    href: "tel:+917889217722",
+    description: "Available for professional discussions",
+  },
+  {
+    label: "LinkedIn",
+    value: "linkedin.com/in/ankushdeepsingh",
+    href: "https://linkedin.com/in/ankushdeepsingh",
+    description: "Connect with me professionally",
+  },
+  {
+    label: "GitHub",
+    value: "github.com/Ankush1722",
+    href: "https://github.com/Ankush1722",
+    description: "Explore my projects and repositories",
+  },
+];
 
 const ContactSection = () => {
-  const formRef = useRef<HTMLFormElement>(null);
-  const [status, setStatus] = useState<Status>("idle");
   const reduceMotion = Boolean(useReducedMotion());
 
   const reveal = {
@@ -44,42 +46,13 @@ const ContactSection = () => {
     }),
   };
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (status === "sending") return;
-
-    const data = new FormData(event.currentTarget);
-    setStatus("sending");
-
-    try {
-      if (!ENDPOINT) throw new Error("NEXT_PUBLIC_CONTACT_ENDPOINT is not set");
-
-      await fetch(ENDPOINT, {
-        method: "POST",
-        // Not application/json — see the note at the top of this file.
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          name: data.get("name"),
-          email: data.get("email"),
-          message: data.get("message"),
-          // Hidden field. Humans leave it empty; most bots fill every input.
-          company: data.get("company"),
-        }),
-      });
-
-      formRef.current?.reset();
-      setStatus("sent");
-    } catch {
-      setStatus("error");
-    }
-  };
-
   return (
     <section
       id="contact"
       aria-label="Contact"
       data-theme-surface
-      className="ambient-field relative isolate overflow-hidden bg-surface text-content">
+      className="ambient-field relative isolate overflow-hidden bg-surface text-content"
+    >
       <span
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-line"
@@ -87,125 +60,89 @@ const ContactSection = () => {
 
       <div className="mx-auto w-full max-w-[1800px] px-6 py-20 sm:px-8 md:px-16 md:py-28 2xl:px-26 2xl:py-32">
         <div className="grid gap-12 md:grid-cols-2 md:gap-16 lg:gap-24">
-          {/* Section header */}
+          {/* Section introduction */}
           <motion.div
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.4 }}
             custom={0}
             variants={reveal}
-            className="max-w-xl">
+            className="max-w-xl"
+          >
             <Typography variant="overline" className="text-content-subtle">
               Contact
             </Typography>
-            <span aria-hidden className="mt-4 block h-1 w-10 bg-accent" />
+
+            <span
+              aria-hidden
+              className="mt-4 block h-1 w-10 bg-accent"
+            />
 
             <Typography variant="h3" className="mt-8">
-              Let&apos;s build something.
+              Let's build something.
             </Typography>
 
             <Typography variant="body" className="mt-6 text-content-muted">
-              Have a project, a role, or a question in mind? Leave your details
-              and I&apos;ll get back to you — usually within a day or two.
+              Interested in working together, discussing cloud infrastructure,
+              or exploring a DevOps opportunity? Feel free to reach out through
+              any of the channels.
             </Typography>
+
+            <p className="mt-10 font-mono text-xs tracking-[0.18em] text-content-subtle uppercase">
+              Open to opportunities & collaborations
+            </p>
           </motion.div>
 
-          {/* Form */}
-          <motion.form
-            ref={formRef}
-            onSubmit={handleSubmit}
+          {/* Direct contact links */}
+          <motion.div
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, amount: 0.3 }}
-            custom={0.1}
-            variants={reveal}
-            className="flex flex-col gap-5">
-            <div className="flex flex-col gap-2">
-              <Typography
-                as="label"
-                variant="caption"
-                className="font-medium text-content-muted">
-                Name
-              </Typography>
-              <input
-                type="text"
-                name="name"
-                required
-                maxLength={100}
-                autoComplete="name"
-                placeholder="Your name"
-                className={FIELD_CLASS}
-              />
-            </div>
+            className="flex flex-col gap-4"
+          >
+            {CONTACT_LINKS.map((contact, index) => (
+              <motion.a
+                key={contact.label}
+                href={contact.href}
+                target={
+                  contact.label === "LinkedIn" || contact.label === "GitHub"
+                    ? "_blank"
+                    : undefined
+                }
+                rel={
+                  contact.label === "LinkedIn" || contact.label === "GitHub"
+                    ? "noopener noreferrer"
+                    : undefined
+                }
+                variants={reveal}
+                custom={0.1 + index * 0.1}
+                className="group rounded-lg border border-line bg-surface-raised p-5 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-elev-2 sm:p-6"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="font-mono text-[11px] tracking-[0.2em] text-content-subtle uppercase">
+                      {contact.label}
+                    </p>
 
-            <div className="flex flex-col gap-2">
-              <Typography
-                as="label"
-                variant="caption"
-                className="font-medium text-content-muted">
-                Email
-              </Typography>
-              <input
-                type="email"
-                name="email"
-                required
-                maxLength={150}
-                autoComplete="email"
-                placeholder="you@example.com"
-                className={FIELD_CLASS}
-              />
-            </div>
+                    <p className="mt-2 break-all text-sm font-medium text-content transition-colors duration-300 group-hover:text-accent sm:text-base">
+                      {contact.value}
+                    </p>
 
-            <div className="flex flex-col gap-2">
-              <Typography
-                as="label"
-                variant="caption"
-                className="font-medium text-content-muted">
-                Message
-              </Typography>
-              <textarea
-                name="message"
-                required
-                rows={5}
-                maxLength={2000}
-                placeholder="What are you working on?"
-                className={clsx(FIELD_CLASS, "resize-y")}
-              />
-            </div>
+                    <p className="mt-2 text-xs text-content-muted">
+                      {contact.description}
+                    </p>
+                  </div>
 
-            {/* Honeypot — hidden from people and assistive tech, not from bots. */}
-            <input
-              type="text"
-              name="company"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden
-              className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
-            />
-
-            <div className="mt-2 flex flex-wrap items-center gap-4">
-              <button
-                type="submit"
-                disabled={status === "sending"}
-                className="cursor-pointer rounded-[5px] bg-invert px-6 py-2.5 text-sm font-medium text-on-invert transition-opacity duration-300 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
-                {status === "sending" ? "Sending…" : "Send message"}
-              </button>
-
-              <p
-                aria-live="polite"
-                className={clsx(
-                  "text-sm transition-opacity duration-300",
-                  status === "sent" && "text-accent",
-                  status === "error" && "text-content",
-                  (status === "idle" || status === "sending") &&
-                    "text-content-subtle",
-                )}>
-                {status === "sent" && "Thanks — I'll be in touch soon."}
-                {status === "error" &&
-                  "Couldn't send that. Try again, or mail me directly."}
-              </p>
-            </div>
-          </motion.form>
+                  <span
+                    aria-hidden
+                    className="shrink-0 font-mono text-lg text-content-subtle transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent"
+                  >
+                    &#8599;
+                  </span>
+                </div>
+              </motion.a>
+            ))}
+          </motion.div>
         </div>
       </div>
     </section>

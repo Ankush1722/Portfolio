@@ -40,18 +40,21 @@ const SubPageNav = () => {
       className={clsx(
         "sticky top-0 z-40 w-full transition-colors duration-300",
         lifted && "border-b border-line bg-surface/80 backdrop-blur-xl",
-      )}>
+      )}
+    >
       <nav
         aria-label="Primary"
-        className="mx-auto flex w-full max-w-[1800px] items-center gap-4 px-6 py-4 sm:px-8 md:px-16 2xl:px-26">
+        className="mx-auto flex w-full max-w-[1800px] items-center gap-4 px-6 py-4 sm:px-8 md:px-16 2xl:px-26"
+      >
         <Link
           href="/"
-          className="group inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.3em] text-content-subtle uppercase transition-colors duration-300 hover:text-content 2xl:text-xs">
+          className="group inline-flex items-center gap-2.5 font-mono text-[11px] tracking-[0.3em] text-content-subtle uppercase transition-colors duration-300 hover:text-content 2xl:text-xs"
+        >
           <span
             aria-hidden
             className="h-px w-6 bg-content-subtle transition-all duration-500 group-hover:w-9 group-hover:bg-accent"
           />
-          Satyam
+          Ankushdeep Singh
         </Link>
 
         <ul className="ml-auto flex items-center gap-1.5 pr-14">
@@ -68,7 +71,8 @@ const SubPageNav = () => {
                     active
                       ? "glass text-content"
                       : "text-content-subtle hover:text-content",
-                  )}>
+                  )}
+                >
                   {link.label}
                 </Link>
               </li>

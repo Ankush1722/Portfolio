@@ -5,9 +5,9 @@ import BlogsIndex from "@/components/_components/Blogs/BlogsIndex";
 import { BLOGS, TOPICS } from "@/components/_components/Blogs/blogs.data";
 
 export const metadata: Metadata = {
-  title: "Writing — Satyam",
+  title: "Writing — Ankushdeep Singh",
   description:
-    "Notes on building for the web: retrieval and LLMs, frontend performance, and the engineering practices in between.",
+    "Technical notes and practical insights on DevOps, cloud infrastructure, Kubernetes, CI/CD automation, and observability.",
 };
 
 type BlogsPageProps = {
@@ -25,14 +25,15 @@ const BlogsPage = async ({ searchParams }: BlogsPageProps) => {
   return (
     <main
       data-theme-surface
-      className="ambient-field relative isolate min-h-screen bg-surface text-content">
+      className="ambient-field relative isolate min-h-screen bg-surface text-content"
+    >
       <SubPageNav />
 
       <div className="mx-auto w-full max-w-[1800px] px-6 pt-10 pb-24 sm:px-8 md:px-16 md:pt-16 md:pb-32 2xl:px-26">
         <PageHeading
           overline="Writing"
           title="Notes from the build"
-          lede="Working notes on retrieval and language models, on what a 3D hero actually costs, and on the practices that keep a product shippable."
+          lede="Practical notes on cloud infrastructure, Kubernetes, CI/CD pipelines, automation, security, and the engineering practices behind reliable systems."
           aside={
             <span className="font-mono text-[10px] tracking-[0.22em] text-content-subtle uppercase 2xl:text-[11px]">
               {BLOGS.length} {BLOGS.length === 1 ? "piece" : "pieces"}
